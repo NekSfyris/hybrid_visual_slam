@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package>
+  <name>dataset_maker</name>
+  <version>0.0.0</version>
+  <description>Records images from the NAO top camera with a times.txt of timestamps and exposure times, for photometric calibration with TUM mono_dataset_code.</description>
+
+  <author>Nektarios Sfiris</author>
+  <maintainer email="neksfiris@gmail.com">Nektarios Sfyris</maintainer>
+
+  <license>GPLv3</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>message_generation</build_depend>
+  <build_depend>roscpp</build_depend>
+  <build_depend>roscpp_serialization</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>std_msgs</build_depend>
+
+  <run_depend>message_runtime</run_depend>
+  <run_depend>roscpp</run_depend>
+  <run_depend>roscpp_serialization</run_depend>
+  <run_depend>sensor_msgs</run_depend>
+  <run_depend>std_msgs</run_depend>
+
+</package>

@@ -1,0 +1,38 @@
+<!--
+  Runs LCSD-SLAM on a live ROS camera topic, by default the NAO top camera.
+  Start ORB-SLAM2 first, then this file, for example
+
+    roslaunch dso_ros DSO_Live.launch calib_dir:=$HOME/hybrid_visual_slam/calibration/nao
+
+  calib_dir must contain camera.txt. The pcalib.txt and vignette.png files are optional.
+  Without them the system runs with geometric calibration only.
+-->
+<launch>
+  <arg name="calib_dir"/>
+  <arg name="image_topic" default="/naoqi_driver/camera/front/image_raw"/>
+  <arg name="gamma_file" default="$(arg calib_dir)/pcalib.txt"/>
+  <arg name="vignette_file" default="$(arg calib_dir)/vignette.png"/>
+  <arg name="stats_file" default="$(env HOME)/.ros/trackingStats.txt"/>
+  <arg name="gui" default="true"/>
+
+  <group ns="dso">
+    <node pkg="dso_ros" type="dso_live" name="dso_live" output="screen">
+      <param name="debug" type="bool" value="false"/>
+      <param name="display_GUI" type="bool" value="$(arg gui)"/>
+      <param name="mode" type="int" value="1"/>     <!-- 1 runs the coupled DSO and ORB-SLAM2 system -->
+      <param name="dataset" type="int" value="2"/>  <!-- 2 means TUM monoVO style calibration files -->
+
+      <param name="image_topic" type="string" value="$(arg image_topic)"/>
+      <param name="calib_file_path" type="string" value="$(arg calib_dir)/camera.txt"/>
+      <param name="gamma_file_path" type="string" value="$(arg gamma_file)"/>
+      <param name="vignette_file_path" type="string" value="$(arg vignette_file)"/>
+      <param name="stats_file_path" type="string" value="$(arg stats_file)"/>
+
+      <!-- Frame names for the output wrapper, not used in this version -->
+      <param name="dso_frame_id" type="string" value="dso_odom"/>
+      <param name="odom_frame_id" type="string" value="odom"/>
+      <param name="base_frame_id" type="string" value="base_link"/>
+      <param name="camera_frame_id" type="string" value="base_link"/>
+    </node>
+  </group>
+</launch>

@@ -1,0 +1,48 @@
+%YAML:1.0
+
+# LCSD-SLAM settings
+Mode: 2         # 1 runs visual odometry only, 2 runs full SLAM with loop closure
+GUI: 1          # 1 shows the ORB-SLAM2 viewer, 0 hides it
+Dataset: 2      # Calibration file format, 2 is TUM monoVO
+Sequence: 22    # Only used when running on the TUM monoVO dataset
+
+# NAO top camera intrinsics at 640x480, from the checkerboard calibration
+# Distortion is zero because DSO undistorts the images before ORB-SLAM2 receives them
+Camera.fx: 555.851181
+Camera.fy: 557.919046
+Camera.cx: 311.146576
+Camera.cy: 235.433385
+
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+
+Camera.fps: 25
+
+# Colour order, 0 for BGR and 1 for RGB. Ignored for grayscale images
+Camera.RGB: 1
+
+# ORB features per image
+ORBextractor.nFeatures: 1000
+
+# Scale factor and number of levels in the image pyramid
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+
+# FAST corner thresholds. The image is split into a grid and corners are first searched with iniThFAST,
+# then with the lower minThFAST in cells where none were found. Lower both for low contrast scenes
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+# Viewer appearance
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500

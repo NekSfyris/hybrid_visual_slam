@@ -1,0 +1,16 @@
+# Build output
+build/
+devel/
+install/
+LCSD_SLAM/ORB_SLAM2/lib/
+LCSD_SLAM/ORB_SLAM2/Thirdparty/g2o/config.h
+LCSD_SLAM/DSO/thirdparty/libzip-1.1.1/
+
+# Extracted ORB vocabulary, over the GitHub file size limit. build.sh extracts it from the archive
+LCSD_SLAM/ORB_SLAM2/Vocabulary/ORBvoc.txt
+
+# Run outputs and recordings
+KeyFrameTrajectory*.txt
+trackingStats.txt
+*.bag
+.DS_Store

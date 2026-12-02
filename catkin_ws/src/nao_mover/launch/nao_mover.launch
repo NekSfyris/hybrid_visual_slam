@@ -1,0 +1,4 @@
+<!-- Experimental node that prints the NAO top camera pose built from odometry and joint transforms -->
+<launch>
+  <node pkg="nao_mover" type="mover_node" name="mover_node" output="screen"/>
+</launch>

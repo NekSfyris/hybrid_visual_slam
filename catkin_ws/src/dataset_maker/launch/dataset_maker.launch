@@ -1,0 +1,25 @@
+<!--
+  Records images from the NAO top camera together with a times.txt file holding the image ID,
+  timestamp and exposure time in ms, in the format TUM mono_dataset_code expects.
+
+  For the response curve, run the Choregraphe exposure sweep at the same time
+    roslaunch dataset_maker dataset_maker.launch out_dir:=$HOME/nao_response/ fixed_exposure:=-1 file_format:=1
+
+  For the vignette, lock the exposure and keep the AR marker in view
+    roslaunch dataset_maker dataset_maker.launch out_dir:=$HOME/nao_vignette/ fixed_exposure:=333 file_format:=0
+-->
+<launch>
+  <arg name="out_dir" default="$(env HOME)/nao_dataset/"/>
+  <arg name="max_images" default="600"/>
+  <arg name="fixed_exposure" default="333"/>
+  <arg name="file_format" default="0"/>
+
+  <node pkg="dataset_maker" type="dataset_maker" name="dataset_maker" output="screen">
+    <param name="dataset_file_path" type="string" value="$(arg out_dir)"/>  <!-- Must end with a slash -->
+    <param name="max_images" type="int" value="$(arg max_images)"/>
+    <param name="color_code" type="int" value="1"/>                        <!-- 0 for RGB, 1 for grayscale -->
+    <param name="max_exposure" type="double" value="510"/>                 <!-- Highest exposure value NAO allows -->
+    <param name="fixed_exposure" type="double" value="$(arg fixed_exposure)"/>
+    <param name="file_format" type="int" value="$(arg file_format)"/>      <!-- 0 for PNG, 1 for JPG -->
+  </node>
+</launch>
