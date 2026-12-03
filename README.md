@@ -1,6 +1,6 @@
 # Hybrid visual SLAM on the NAO humanoid robot
 
-Real-time monocular SLAM on the NAO robot, running over ROS. This work builds on [LCSD-SLAM](https://github.com/sunghoon031/LCSD_SLAM) by Lee and Civera, which ran on recorded datasets, and this work extends it to run on a real robot.
+Real-time monocular SLAM on the NAO robot, running over ROS. This work builds on [LCSD-SLAM](https://github.com/sunghoon031/LCSD_SLAM) by Lee and Civera, which ran on recorded datasets, and extends it to run on a real robot.
 
 ![NAO mapping an outdoor amphitheater live. ORB-SLAM2 camera view and map on top, DSO map and trajectory below](results/nao_live_slam_amphitheater.gif)
 
@@ -13,7 +13,7 @@ Real-time monocular SLAM on the NAO robot, running over ROS. This work builds on
 - **ORB-SLAM2** (feature-based) uses the DSO pose as the starting guess for a motion-only bundle adjustment, then runs local mapping, loop closing, relocalization and global bundle adjustment.
 - Both run in parallel on a laptop. NAO streams its top camera over a wired or Wi-Fi ROS connection and is driven with a [keyboard teleoperation node](https://github.com/NekSfyris/Nao-Keyboard-Teleoperation) while it maps.
 
-This was was built and tested for ROS Kinetic and Ubuntu 16.04. 
+This was built and tested for ROS Kinetic and Ubuntu 16.04. 
 
 ## Results
 
